@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRAMGRID AI – Green &amp; Clean Panchayat</title>
+<meta name="claude:search" content="Interactive UI/UX prototype of GRAMGRID AI, a rural governance platform for Green and Clean Panchayat under Unnat Bharat Abhiyan. Has a clickable ward cleanliness map, language switcher (English, Tamil, Hindi, Telugu) and Villager, Admin and Field Worker dashboards with a working complaint workflow. All data is demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6faf6;--surf:#fff;--ink:#12202b;--mute:#55697a;--forest:#1f4d36;--em:#12a06a;--navy:#0f2238;--leaf:#e3f2e8;--line:#d6e4da;--warn:#c27a10;--bad:#b4402f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a2a;--surf:#12263b;--ink:#e6efe9;--mute:#9db2c0;--forest:#7fd1a3;--leaf:#173a33;--line:#24405a}}
+:root[data-theme="dark"]{--bg:#0b1a2a;--surf:#12263b;--ink:#e6efe9;--mute:#9db2c0;--forest:#7fd1a3;--leaf:#173a33;--line:#24405a}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Hind,"Noto Sans Tamil","Noto Sans Telugu","Noto Sans Devanagari",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Devanagari",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px 2px 8px 2px;background:var(--em);display:inline-block}
+nav{display:flex;gap:18px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+.lang{display:flex;border:1px solid #ffffff44;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:5px 10px;font:500 13px Hind,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--em)}
+@media(max-width:760px){nav{display:none}.lang{margin-left:auto}}
+.hero{background:var(--navy);color:#fff;padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:#c3d4e0;max-width:46ch;margin:16px 0 24px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:600 16px Hind,sans-serif;cursor:pointer;text-decoration:none;background:var(--em);color:#04210f}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;margin-left:8px}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:8px}
+.mapcard{background:#0b1a2a;border:1px solid #ffffff22;border-radius:18px;padding:14px}
+.mapcard svg{width:100%;height:auto;display:block}
+.ward{stroke:#0f2238;stroke-width:3;cursor:pointer;transition:filter .15s}
+.ward:hover,.ward:focus{filter:brightness(1.15);outline:none}
+.ward.sel{stroke:#fff;stroke-width:3.5}
+.winfo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;font-size:14px;color:#c3d4e0}
+.winfo b{display:block;color:#fff;font:700 20px "Bricolage Grotesque",sans-serif}
+.tag{font-size:12px;border-radius:6px;padding:2px 7px;background:#ffffff1f;color:#ffd98a;display:inline-block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+section{padding:64px 0}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:700;color:var(--forest);margin-bottom:10px}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surf)}
+.steps div{padding:22px;border-right:1px solid var(--line)}.steps div:last-child{border:0}
+.steps b{font:800 30px "Bricolage Grotesque",sans-serif;color:var(--em)}
+.steps h3{font-size:19px;margin:6px 0 4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.steps div{border-bottom:1px solid var(--line)}}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:8px 18px;font:600 15px Hind,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-selected=true]{color:#04210f}}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item small{color:var(--mute);display:block}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.s-open{background:#fbe3de;color:var(--bad)}.s-assigned{background:#fdefd2;color:var(--warn)}.s-done{background:#dbe9fb;color:#245aa8}.s-verified{background:var(--leaf);color:var(--forest)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:var(--leaf);border-radius:12px;padding:12px}.stats b{font:800 26px "Bricolage Grotesque",sans-serif;color:var(--forest);display:block}
+.stats span{font-size:13px;color:var(--mute)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ba div{height:54px;border-radius:8px;display:grid;place-items:center;font-size:12px;color:#fff}
+.env{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.env{grid-template-columns:1fr}}
+.env div{border:1.5px dashed var(--line);border-radius:14px;padding:16px}
+.env h3{font-size:18px}.env p{margin:4px 0 0;color:var(--mute);font-size:15px}
+footer{background:var(--navy);color:#c3d4e0;padding:48px 0;font-size:15px}
+footer h2{color:#fff}footer input{background:#0b1a2a;border-color:#ffffff33;color:#fff}
+.ok{color:#7fd1a3;font-weight:600;margin-top:10px}
+.empty{color:var(--mute);padding:14px 0}
+.sync{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;font-size:13px;padding:4px 11px;border-radius:999px;color:#fff;background:#1f4d36}
+dialog{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(380px,calc(100% - 32px))}
+.thumb{display:block;width:84px;height:56px;object-fit:cover;border-radius:8px;margin-top:6px}
+@media(max-width:560px){.logo{font-size:15px}.lang button{padding:5px 6px}header .wrap{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><i></i>GRAMGRID AI</a>
+<nav><a href="#map" data-i="nav_map">Ward map</a><a href="#how" data-i="nav_how">How it works</a><a href="#dash" data-i="nav_dash">Dashboards</a><a href="#demo" data-i="nav_demo">Request a demo</a></nav>
+<div class="lang" role="group" aria-label="Language">
+<button data-l="en" aria-pressed="true">EN</button><button data-l="ta" aria-pressed="false">தமிழ்</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="te" aria-pressed="false">తెలుగు</button></div>
+<button class="btn sm" id="authbtn" type="button">Log in</button></div></header>
+
+<span class="sync" id="sync" role="status">Online</span>
+<dialog id="authdlg" aria-label="Account"></dialog>
+<main id="top">
+<div class="hero" id="map"><div class="wrap">
+<div>
+<h1 data-i="h">Every ward, clean and green.</h1>
+<p data-i="p">Report a problem, assign a worker, verify the fix with photos. One shared record for villagers, the Panchayat and field teams.</p>
+<a class="btn" href="#dash" data-i="cta">Report a problem</a><a class="btn ghost" href="#how" data-i="cta2">See how it works</a>
+</div>
+<div class="mapcard">
+<svg viewBox="0 0 400 300" role="group" aria-label="Ward cleanliness map, demo data" id="wardmap">
+<rect width="400" height="300" rx="10" fill="#0f2f3f"/>
+<path d="M0 268C100 244 210 296 400 258V300H0Z" fill="#2a79b8" opacity=".75"/>
+<g id="wards"></g>
+<g fill="#0c5a3a" opacity=".55"><circle cx="60" cy="150" r="5"/><circle cx="76" cy="156" r="4"/><circle cx="318" cy="48" r="5"/><circle cx="332" cy="56" r="4"/><circle cx="230" cy="190" r="4"/></g>
+</svg>
+<div class="winfo" id="winfo"></div>
+<div style="margin-top:8px"><span class="tag">DEMO DATA</span> <span style="font-size:13px" data-i="maphint">Select a ward to see its Green &amp; Clean score.</span></div>
+</div>
+</div></div>
+
+<section id="how"><div class="wrap">
+<h2 data-i="how_t">From complaint to verified fix</h2>
+<p class="sub" data-i="how_s">No fix counts as done until an administrator has checked the before-and-after photos.</p>
+<div class="steps">
+<div><b>1</b><h3 data-i="s1">Report</h3><p data-i="s1p">Villager sends a photo, ward and note. Works offline.</p></div>
+<div><b>2</b><h3 data-i="s2">Assign</h3><p data-i="s2p">Panchayat picks a field worker.</p></div>
+<div><b>3</b><h3 data-i="s3">Fix</h3><p data-i="s3p">Worker uploads the after photo.</p></div>
+<div><b>4</b><h3 data-i="s4">Verify</h3><p data-i="s4p">Administrator reviews and closes.</p></div>
+</div></div></section>
+
+<section id="dash" style="background:var(--leaf)"><div class="wrap">
+<h2 data-i="d_t">Three dashboards, one workflow</h2>
+<p class="sub" data-i="d_s">Try it: report as a villager, assign as the administrator, finish as a worker, then verify. All records are demo data.</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" data-r="v" aria-selected="true" data-i="r_v">Villager</button>
+<button role="tab" data-r="a" aria-selected="false" data-i="r_a">Administrator</button>
+<button role="tab" data-r="w" aria-selected="false" data-i="r_w">Field worker</button></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2 data-i="e_t">Environmental monitoring</h2>
+<p class="sub" data-i="e_s">These feeds need the backend and API keys. Until then they show as unavailable, never as made-up numbers.</p>
+<div class="env">
+<div><h3>NDVI · Sentinel-2</h3><p>Unavailable. Needs Google Earth Engine access.</p></div>
+<div><h3>NDWI · water bodies</h3><p>Unavailable. Needs Google Earth Engine access.</p></div>
+<div><h3>NASA FIRMS</h3><p>Unavailable. Needs a FIRMS map key; waste-burning alerts will appear here.</p></div>
+</div></div></section>
+</main>
+
+<footer id="demo"><div class="wrap">
+<h2 data-i="c_t">Request a demo</h2>
+<p data-i="c_s">Tell us your Panchayat and we will set up a walkthrough.</p>
+<form id="demoform" style="max-width:420px">
+<label for="n">Name</label><input id="n" required>
+<label for="pn">Panchayat and district</label><input id="pn" placeholder="e.g. Kuthambakkam, Tiruvallur" required>
+<p><button class="btn" type="submit" data-i="c_b">Send request</button></p>
+<div class="ok" id="okmsg" hidden></div>
+</form>
+<p style="margin-top:28px;font-size:13px">Design prototype for Unnat Bharat Abhiyan. All records are DEMO DATA. No live AI, satellite or FIRMS services are connected.</p>
+</div></footer>
+
+<script>
+var T={
+en:{nav_map:"Ward map",nav_how:"How it works",nav_dash:"Dashboards",nav_demo:"Request a demo",h:"Every ward, clean and green.",p:"Report a problem, assign a worker, verify the fix with photos. One shared record for villagers, the Panchayat and field teams.",cta:"Report a problem",cta2:"See how it works",maphint:"Select a ward to see its Green & Clean score.",how_t:"From complaint to verified fix",how_s:"No fix counts as done until an administrator has checked the before-and-after photos.",s1:"Report",s1p:"Villager sends a photo, ward and note. Works offline.",s2:"Assign",s2p:"Panchayat picks a field worker.",s3:"Fix",s3p:"Worker uploads the after photo.",s4:"Verify",s4p:"Administrator reviews and closes.",d_t:"Three dashboards, one workflow",d_s:"Try it: report as a villager, assign as the administrator, finish as a worker, then verify. All records are demo data.",r_v:"Villager",r_a:"Administrator",r_w:"Field worker",e_t:"Environmental monitoring",e_s:"These feeds need the backend and API keys. Until then they show as unavailable, never as made-up numbers.",c_t:"Request a demo",c_s:"Tell us your Panchayat and we will set up a walkthrough.",c_b:"Send request",ok:"Request sent. We will contact you soon.",score:"Score",open:"Open",pick:"Pick",water:"Water",trees:"Trees"},
+ta:{nav_map:"வார்டு வரைபடம்",nav_how:"செயல்முறை",nav_dash:"டாஷ்போர்டுகள்",nav_demo:"டெமோ கோருங்கள்",h:"ஒவ்வொரு வார்டும் தூய்மையாகவும் பசுமையாகவும்.",p:"பிரச்சினையைப் பதிவு செய்யுங்கள், பணியாளரை நியமியுங்கள், புகைப்படங்களுடன் சரிசெய்ததை உறுதிசெய்யுங்கள்.",cta:"பிரச்சினையைப் புகாரளி",cta2:"செயல்முறையைப் பார்",maphint:"வார்டைத் தேர்ந்தெடுத்தால் அதன் மதிப்பெண் தெரியும்.",how_t:"புகாரிலிருந்து உறுதிசெய்யப்பட்ட தீர்வு வரை",how_s:"நிர்வாகி முன்-பின் புகைப்படங்களைச் சரிபார்க்கும் வரை பணி முடிந்ததாகாது.",s1:"புகார்",s1p:"கிராமவாசி புகைப்படம், வார்டு, குறிப்பை அனுப்புவார்.",s2:"நியமனம்",s2p:"பஞ்சாயத்து களப்பணியாளரைத் தேர்வு செய்யும்.",s3:"தீர்வு",s3p:"பணியாளர் பின் புகைப்படத்தைப் பதிவேற்றுவார்.",s4:"சரிபார்ப்பு",s4p:"நிர்வாகி பார்த்து முடிக்கிறார்.",d_t:"மூன்று டாஷ்போர்டுகள், ஒரே செயல்முறை",d_s:"முயன்று பாருங்கள்: கிராமவாசியாகப் புகாரளித்து, நிர்வாகியாக நியமித்து, பணியாளராக முடித்து, சரிபார்க்கவும்.",r_v:"கிராமவாசி",r_a:"நிர்வாகி",r_w:"களப்பணியாளர்",e_t:"சுற்றுச்சூழல் கண்காணிப்பு",e_s:"இவற்றுக்கு பின்தளமும் API விசைகளும் தேவை. அதுவரை கற்பனை எண்கள் காட்டப்படாது.",c_t:"டெமோ கோருங்கள்",c_s:"உங்கள் பஞ்சாயத்தைச் சொல்லுங்கள்.",c_b:"கோரிக்கை அனுப்பு",ok:"கோரிக்கை அனுப்பப்பட்டது.",score:"மதிப்பெண்",open:"திறந்தவை",pick:"தேர்வு",water:"தண்ணீர்",trees:"மரங்கள்"},
+hi:{nav_map:"वार्ड नक्शा",nav_how:"कैसे काम करता है",nav_dash:"डैशबोर्ड",nav_demo:"डेमो माँगें",h:"हर वार्ड स्वच्छ और हरा-भरा।",p:"समस्या दर्ज करें, कर्मचारी नियुक्त करें, फ़ोटो से समाधान सत्यापित करें।",cta:"समस्या दर्ज करें",cta2:"प्रक्रिया देखें",maphint:"स्कोर देखने के लिए वार्ड चुनें।",how_t:"शिकायत से सत्यापित समाधान तक",how_s:"जब तक प्रशासक पहले-बाद की फ़ोटो न जाँच ले, काम पूरा नहीं माना जाता।",s1:"दर्ज करें",s1p:"ग्रामीण फ़ोटो, वार्ड और टिप्पणी भेजता है।",s2:"नियुक्ति",s2p:"पंचायत फ़ील्ड कर्मी चुनती है।",s3:"समाधान",s3p:"कर्मी बाद की फ़ोटो अपलोड करता है।",s4:"सत्यापन",s4p:"प्रशासक जाँचकर बंद करता है।",d_t:"तीन डैशबोर्ड, एक प्रक्रिया",d_s:"आज़माएँ: ग्रामीण बनकर दर्ज करें, प्रशासक बनकर नियुक्त करें, कर्मी बनकर पूरा करें, फिर सत्यापित करें।",r_v:"ग्रामीण",r_a:"प्रशासक",r_w:"फ़ील्ड कर्मी",e_t:"पर्यावरण निगरानी",e_s:"इन्हें बैकएंड और API कुंजियाँ चाहिए। तब तक कोई मनगढ़ंत आँकड़े नहीं दिखाए जाते।",c_t:"डेमो माँगें",c_s:"अपनी पंचायत बताइए।",c_b:"अनुरोध भेजें",ok:"अनुरोध भेज दिया गया।",score:"स्कोर",open:"खुली",pick:"चुनें",water:"पानी",trees:"पेड़"},
+te:{nav_map:"వార్డు మ్యాప్",nav_how:"ఎలా పనిచేస్తుంది",nav_dash:"డాష్‌బోర్డ్‌లు",nav_demo:"డెమో కోరండి",h:"ప్రతి వార్డు శుభ్రంగా, పచ్చగా.",p:"సమస్యను నమోదు చేయండి, సిబ్బందిని కేటాయించండి, ఫోటోలతో పరిష్కారాన్ని ధృవీకరించండి.",cta:"సమస్యను నమోదు చేయండి",cta2:"విధానం చూడండి",maphint:"స్కోర్ చూడటానికి వార్డును ఎంచుకోండి.",how_t:"ఫిర్యాదు నుండి ధృవీకరించిన పరిష్కారం వరకు",how_s:"నిర్వాహకుడు ముందు-తర్వాత ఫోటోలు చూసేవరకు పని పూర్తయినట్లు కాదు.",s1:"నమోదు",s1p:"గ్రామస్థుడు ఫోటో, వార్డు, వివరం పంపుతారు.",s2:"కేటాయింపు",s2p:"పంచాయతీ క్షేత్ర సిబ్బందిని ఎంచుకుంటుంది.",s3:"పరిష్కారం",s3p:"సిబ్బంది తర్వాత ఫోటో అప్‌లోడ్ చేస్తారు.",s4:"ధృవీకరణ",s4p:"నిర్వాహకుడు చూసి మూసివేస్తారు.",d_t:"మూడు డాష్‌బోర్డ్‌లు, ఒకే విధానం",d_s:"ప్రయత్నించండి: గ్రామస్థుడిగా నమోదు చేసి, నిర్వాహకుడిగా కేటాయించి, సిబ్బందిగా పూర్తి చేసి, ధృవీకరించండి.",r_v:"గ్రామస్థుడు",r_a:"నిర్వాహకుడు",r_w:"క్షేత్ర సిబ్బంది",e_t:"పర్యావరణ పర్యవేక్షణ",e_s:"వీటికి బ్యాకెండ్, API కీలు కావాలి. అప్పటివరకు కల్పిత అంకెలు చూపము.",c_t:"డెమో కోరండి",c_s:"మీ పంచాయతీ వివరాలు చెప్పండి.",c_b:"అభ్యర్థన పంపండి",ok:"అభ్యర్థన పంపబడింది.",score:"స్కోర్",open:"తెరిచినవి",pick:"ఎంచుకోండి",water:"నీరు",trees:"చెట్లు"}};
+var lang="en";
+function t(k){return (T[lang][k]||T.en[k]||k)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ward map (DEMO DATA) */
+var W=[
+{n:"W1",pts:"20,30 150,20 170,110 40,130",s:82,b:"Kuppai Road",w:9,t:210},
+{n:"W2",pts:"150,20 280,35 270,115 170,110",s:64,b:"Market Street",w:6,t:140},
+{n:"W3",pts:"280,35 380,60 370,140 270,115",s:91,b:"Temple Tank",w:11,t:320},
+{n:"W4",pts:"40,130 170,110 180,210 30,230",s:47,b:"Bus Stand",w:3,t:60},
+{n:"W5",pts:"170,110 270,115 290,215 180,210",s:73,b:"School Lane",w:8,t:180},
+{n:"W6",pts:"270,115 370,140 380,230 290,215",s:58,b:"Canal Side",w:4,t:95}];
+function col(s){return s>=80?"#1fae73":s>=65?"#8cc152":s>=55?"#e0a82e":"#d4604a"}
+function drawMap(sel){
+ var g=document.getElementById("wards");g.innerHTML="";
+ W.forEach(function(w,i){
+  var xs=w.pts.split(" ").map(function(p){return p.split(",").map(Number)});
+  var cx=xs.reduce(function(a,p){return a+p[0]},0)/4,cy=xs.reduce(function(a,p){return a+p[1]},0)/4;
+  var p=document.createElementNS("http://www.w3.org/2000/svg","g");
+  p.innerHTML='<polygon class="ward'+(i===sel?" sel":"")+'" tabindex="0" role="button" aria-label="'+w.n+' '+w.b+', '+w.s+'" points="'+w.pts+'" fill="'+col(w.s)+'"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#0f2238" pointer-events="none">'+w.n+'</text>';
+  var poly=p.firstChild;
+  poly.addEventListener("click",function(){drawMap(i)});
+  poly.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();drawMap(i)}});
+  g.appendChild(p);
+ });
+ var w=W[sel==null?3:sel];
+ document.getElementById("winfo").innerHTML='<div><b>'+w.s+'</b>'+t("score")+'</div><div><b>'+w.b+'</b>'+w.n+'</div><div><b>'+w.w+'</b>'+t("water")+'</div><div><b>'+w.t+'</b>'+t("trees")+'</div>';
+ curSel=sel==null?3:sel;
+}
+var curSel=3;
+
+/* complaints workflow (DEMO DATA) */
+var TYPES=["Garbage dump","Blocked drain","Dry borewell","Plastic burning","Tree needed"];
+var WORKERS=["Murugan","Lakshmi","Ravi"];
+var C=[
+{id:101,type:"Garbage dump",ward:"W4",note:"Near bus stand, 3 days old",st:"open",wk:""},
+{id:102,type:"Blocked drain",ward:"W6",note:"Overflowing on canal side",st:"assigned",wk:"Lakshmi"},
+{id:103,type:"Tree needed",ward:"W2",note:"Market road has no shade",st:"done",wk:"Ravi"}];
+var role="v",nextId=104,DB=null,AS=null,ME=null,CANADMIN=true,Q=[];
+var ROLEN={v:"villager",w:"field worker",a:"administrator"};
+try{ME=JSON.parse(localStorage.getItem("gg-me")||"null");Q=JSON.parse(localStorage.getItem("gg-q")||"[]")}catch(x){}
+function okRole(r){if(ME.role==="a")return CANADMIN;return r===ME.role||(ME.role==="w"&&r==="v")}
+function phot(c){var u=c.photo||"";return(u.indexOf("/_blob/")===0||u.indexOf("https://")===0)?'<a href="'+esc(u)+'" target="_blank" rel="noopener"><img class="thumb" src="'+esc(u)+'" alt="Photo for complaint '+c.id+'"></a>':""}
+function setSync(){var s=document.getElementById("sync"),on=navigator.onLine;s.textContent=on?(Q.length?"Syncing "+Q.length+"…":(DB?"Online · saved":"Online · demo only")):"Offline · "+Q.length+" waiting";s.style.background=on?"#1f4d36":"#c27a10"}
+function saveQ(){try{localStorage.setItem("gg-q",JSON.stringify(Q))}catch(x){}setSync()}
+function flushQ(){if(!DB||!navigator.onLine||!Q.length)return;var q=Q.slice();Q=[];saveQ();q.forEach(function(c){delete c.queued;DB.collection("complaints").doc(String(c.id)).set(c).catch(function(){c.queued=true;Q.push(c);saveQ()})})}
+async function addC(c,file){
+ c.id=Date.now()%100000000;
+ if(file&&AS&&navigator.onLine){try{c.photo=(await AS.upload(file)).url}catch(x){}}
+ if(DB&&navigator.onLine){try{await DB.collection("complaints").doc(String(c.id)).set(c);render();return}catch(x){}}
+ if(DB){c.queued=true;Q.push(c);saveQ();render()}else{C.push(c);render()}
+}
+function saveC(c){if(DB)DB.collection("complaints").doc(String(c.id)).set(c).catch(function(){});render()}
+function updAuth(){document.getElementById("authbtn").textContent=ME?ME.name:"Log in"}
+function openAuth(){var d=document.getElementById("authdlg");
+ d.innerHTML=ME?'<h3>Signed in</h3><p>'+esc(ME.name)+' · '+ROLEN[ME.role]+' · '+esc(ME.ward)+'</p><p><button class="btn" id="lo" type="button">Log out</button> <button class="btn ghost" id="cl" type="button" style="color:var(--ink)">Close</button></p>'
+ :'<form id="af"><h3>Sign up or log in</h3><label for="an">Your name</label><input id="an" maxlength="40" required><label for="ar">I am a</label><select id="ar"><option value="v">Villager</option><option value="w">Field worker</option>'+(CANADMIN?'<option value="a">Panchayat administrator</option>':'')+'</select><label for="aw">Ward</label><select id="aw">'+W.map(function(w){return"<option>"+w.n+"</option>"}).join("")+'</select><p style="font-size:13px;color:var(--mute)">Demo sign-in, kept on this device. No password is stored. Real accounts need hashed passwords and JWT on the FastAPI backend.</p><p><button class="btn" type="submit">Continue</button> <button class="btn ghost" id="cl" type="button" style="color:var(--ink)">Cancel</button></p></form>';
+ d.querySelector("#cl").addEventListener("click",function(){d.close()});
+ var lo=d.querySelector("#lo");if(lo)lo.addEventListener("click",function(){ME=null;try{localStorage.removeItem("gg-me")}catch(x){}d.close();updAuth();render()});
+ var f=d.querySelector("#af");if(f)f.addEventListener("submit",function(e){e.preventDefault();
+  ME={name:d.querySelector("#an").value.trim(),role:d.querySelector("#ar").value,ward:d.querySelector("#aw").value};
+  try{localStorage.setItem("gg-me",JSON.stringify(ME))}catch(x){}d.close();updAuth();render()});
+ d.showModal()}
+var LBL={open:"Open",assigned:"Assigned",done:"Awaiting verification",verified:"Verified"};
+function chip(s){return '<span class="chip s-'+s+'">'+LBL[s]+'</span>'}
+
+function render(){
+ var h="",p=document.getElementById("panel");
+ if(ME&&!okRole(role)){p.innerHTML='<p class="empty">Your '+ROLEN[ME.role]+' account cannot open this dashboard. Log out and sign in with a different role.</p>';return}
+ if(role==="v"){
+  h='<div class="grid2"><form id="cf"><h3>New complaint</h3>'+
+  '<label for="ct">What is the problem?</label><select id="ct">'+TYPES.map(function(x){return"<option>"+x+"</option>"}).join("")+'</select>'+
+  '<label for="cw">Ward</label><select id="cw">'+W.map(function(w){return"<option>"+w.n+"</option>"}).join("")+'</select>'+
+  '<label for="cn">Details</label><textarea id="cn" rows="3" maxlength="200" required placeholder="Where exactly? How long?"></textarea>'+
+  '<label for="cp">Photo</label><input id="cp" type="file" accept="image/*" capture="environment">'+
+  '<p><button class="btn" type="submit">Submit complaint</button></p></form>'+
+  '<div><h3>My complaints</h3>'+(C.length+Q.length?C.concat(Q).reverse().map(function(c){return'<div class="item"><div><b>#'+c.id+' '+esc(c.type)+'</b><small>'+c.ward+' · '+esc(c.note)+'</small>'+phot(c)+'</div>'+(c.queued?'<span class="chip s-assigned">Waiting to sync</span>':chip(c.st))+'</div>'}).join(""):'<p class="empty">No complaints yet. Submit one to start.</p>')+'</div></div>';
+ } else if(role==="a"){
+  var n=function(s){return C.filter(function(c){return c.st===s}).length};
+  h='<div class="stats"><div><b>'+n("open")+'</b><span>Open</span></div><div><b>'+n("assigned")+'</b><span>Assigned</span></div><div><b>'+n("done")+'</b><span>To verify</span></div><div><b>'+n("verified")+'</b><span>Verified</span></div></div>'+
+  (C.length?C.map(function(c){
+   var act="";
+   if(c.st==="open")act='<select aria-label="Worker for #'+c.id+'" data-w="'+c.id+'">'+WORKERS.map(function(x){return"<option>"+x+"</option>"}).join("")+'</select><button class="btn sm" data-assign="'+c.id+'">Assign</button>';
+   if(c.st==="done")act='<button class="btn sm" data-verify="'+c.id+'">Verify and close</button>';
+   return'<div class="item"><div><b>#'+c.id+' '+esc(c.type)+'</b><small>'+c.ward+(c.wk?' · '+c.wk:'')+'</small>'+phot(c)+'</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+chip(c.st)+act+'</div></div>'}).join(""):'<p class="empty">No complaints to review.</p>')+
+  '<p class="sub" style="margin:14px 0 0;font-size:14px">AI suggestions would appear here as recommendations only. The decision stays with you.</p>';
+ } else {
+  var mine=C.filter(function(c){return c.st==="assigned"||c.st==="done"});
+  h='<h3>My tasks today</h3>'+(mine.length?mine.map(function(c){
+   return'<div class="item" style="align-items:flex-start"><div><b>#'+c.id+' '+esc(c.type)+'</b><small>'+c.ward+' · '+esc(c.note)+' · '+c.wk+'</small>'+
+   '<div class="ba"><div style="background:#8a5a44">Before</div><div style="background:'+(c.st==="done"?"#2f8f5f":"#7b8a96")+'">'+(c.st==="done"?"After":"After: pending")+'</div></div></div>'+
+   (c.st==="assigned"?'<button class="btn sm" data-done="'+c.id+'">Upload after photo and mark done</button>':chip("done"))+'</div>'}).join(""):'<p class="empty">No tasks assigned. New assignments appear here.</p>');
+ }
+ p.innerHTML=h;
+ var f=document.getElementById("cf");
+ if(f)f.addEventListener("submit",function(e){e.preventDefault();
+  if(!ME){openAuth();return}
+  addC({type:document.getElementById("ct").value,ward:document.getElementById("cw").value,note:document.getElementById("cn").value.trim(),st:"open",wk:"",by:ME.name,photo:""},document.getElementById("cp").files[0])});
+}
+document.getElementById("panel").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ var id;
+ if(!ME){openAuth();return}
+ if(id=b.getAttribute("data-assign")){var c=C.filter(function(x){return x.id==id})[0];c.wk=document.querySelector('[data-w="'+id+'"]').value;c.st="assigned";saveC(c)}
+ else if(id=b.getAttribute("data-done")){var d=C.filter(function(x){return x.id==id})[0];d.st="done";saveC(d)}
+ else if(id=b.getAttribute("data-verify")){var d2=C.filter(function(x){return x.id==id})[0];d2.st="verified";saveC(d2)}
+ else return;
+ render();
+});
+document.getElementById("tabs").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ role=b.getAttribute("data-r");
+ [].forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x===b)});
+ render();
+});
+
+/* language */
+function applyLang(){
+ document.documentElement.lang=lang;
+ [].forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=t(el.getAttribute("data-i"))});
+ [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===lang)});
+ drawMap(curSel);
+}
+document.querySelector(".lang").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ lang=b.getAttribute("data-l");try{localStorage.setItem("gg-lang",lang)}catch(x){}applyLang();
+});
+document.getElementById("demoform").addEventListener("submit",function(e){
+ e.preventDefault();var o=document.getElementById("okmsg");o.hidden=false;o.textContent=t("ok");e.target.reset();
+});
+try{var sv=localStorage.getItem("gg-lang");if(sv&&T[sv])lang=sv}catch(x){}
+applyLang();render();
+document.getElementById("authbtn").addEventListener("click",openAuth);
+window.addEventListener("online",function(){setSync();flushQ()});window.addEventListener("offline",setSync);
+updAuth();setSync();
+(async function(){
+ if(!window.claude)return;
+ try{var u=await claude.use("user");CANADMIN=u?await u.canEdit():false}catch(x){CANADMIN=false}
+ try{AS=await claude.use("assets")}catch(x){}
+ try{DB=await claude.use("db")}catch(x){}
+ if(DB)DB.collection("complaints").onSnapshot(function(s){C=s.docs.map(function(d){return Object.assign({},d.data())}).sort(function(a,b){return a.id-b.id});render();flushQ()},function(){});
+ setSync();render();
+})();
+</script>
+</body>
+</html>
